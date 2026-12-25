@@ -3,53 +3,808 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="球场 TV 为安卓电视和电视盒子整理体育赛事、赛程和播放线路，支持遥控器操作。">
-  <title>球场 TV · 安卓电视体育赛事播放器</title>
-  <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="老编看球（Ball TV）——电视大屏上，畅快看比赛。接入咖啡、西西（原豆包）、JRKAN 等 28 家免费体育直播站源与平台，原生支持安卓电视与遥控器。">
+  <title>老编看球 · Ball TV — 电视大屏上，畅快看比赛</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="shell">
-    <a class="brand" href="./"><img src="icon.png" alt="" width="38" height="38">球场 TV</a>
-    <nav aria-label="页面导航"><a href="#download">下载安装</a><a href="#community">交流与支持</a><a href="https://github.com/laowangbian/balltv">GitHub ↗</a></nav>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- Top glass navigation (Magpie-inspired restrained dark header) -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#p01" aria-label="返回顶部 老编看球 Ball TV">
+        <img class="brand-logo" src="assets/logo.png" alt="老编看球徽章" width="32" height="32">
+        <span class="brand-text">
+          <strong>老编看球</strong>
+          <small>Ball TV</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#p02">站源</a>
+        <a href="#p03">遥控器</a>
+        <a href="#p04">播放</a>
+        <a href="#p05">回放</a>
+        <a href="#p06">赛程</a>
+        <a href="#p07">分类</a>
+        <a href="#p09">细节</a>
+        <a href="#p10">主题语言</a>
+        <a href="#p12">交流赞赏</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeModeBtn" type="button" aria-label="切换亮色或暗色主题" aria-pressed="false">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeModeLabel">浅色</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#p11">获取安装包</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="展开导航" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#p01">01 · 老编看球 Ball TV</a>
+      <a href="#p02">02 · 站源多 赛事全</a>
+      <a href="#p03">03 · 电视大屏与遥控器</a>
+      <a href="#p04">04 · 播放源与播放效果</a>
+      <a href="#p05">05 · 强大的回放能力</a>
+      <a href="#p06">06 · 赛程信息</a>
+      <a href="#p07">07 · 丰富分类与筛选</a>
+      <a href="#p08">08 · 收藏与最近观看</a>
+      <a href="#p09">09 · 体贴入微的细节</a>
+      <a href="#p10">10 · 主题和语言设置</a>
+      <a href="#p11">11 · 下载安装</a>
+      <a href="#p12">12 · 交流与赞赏支持</a>
+    </div>
   </header>
+
+  <!-- Right subtle 01-12 chapter rail -->
+  <aside class="chapter-rail" aria-label="12屏章节导航">
+    <a href="#p01" data-chapter="p01" class="is-active"><span>01</span><em>老编看球</em></a>
+    <a href="#p02" data-chapter="p02"><span>02</span><em>站源多</em></a>
+    <a href="#p03" data-chapter="p03"><span>03</span><em>遥控操控</em></a>
+    <a href="#p04" data-chapter="p04"><span>04</span><em>播放设置</em></a>
+    <a href="#p05" data-chapter="p05"><span>05</span><em>强大回放</em></a>
+    <a href="#p06" data-chapter="p06"><span>06</span><em>赛程信息</em></a>
+    <a href="#p07" data-chapter="p07"><span>07</span><em>丰富分类</em></a>
+    <a href="#p08" data-chapter="p08"><span>08</span><em>收藏历史</em></a>
+    <a href="#p09" data-chapter="p09"><span>09</span><em>贴心细节</em></a>
+    <a href="#p10" data-chapter="p10"><span>10</span><em>主题语言</em></a>
+    <a href="#p11" data-chapter="p11"><span>11</span><em>下载安装</em></a>
+    <a href="#p12" data-chapter="p12"><span>12</span><em>交流赞赏</em></a>
+  </aside>
+
   <main>
-    <section class="hero shell">
-      <div class="intro">
-        <p class="platform">Android TV / 电视盒子</p>
-        <h1>打开电视，<br>用遥控器找球赛。</h1>
-        <p class="lead">民间体育直播网站大多为手机和电脑设计。球场 TV 把散落在网页里的赛事、赛程和播放线路整理进一个横屏界面。</p>
-        <a class="button" href="#download">选择安装包 ↓</a>
+    <!-- ================================================================
+         P01 · HERO — 老编看球 / Ball TV
+         ================================================================ -->
+    <section class="page page-hero" id="p01">
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero-copy">
+            <div class="brand-hero-lockup">
+              <img class="hero-logo" src="assets/logo.png" alt="老编看球 Ball TV 官方徽章" width="82" height="82">
+              <div class="hero-wordmark">
+                <h1>老编看球</h1>
+                <span class="hero-subbrand">Ball TV</span>
+              </div>
+            </div>
+            <p class="hero-slogan">电视大屏上，畅快看比赛</p>
+            <div class="hero-meta-line">
+              <span class="ver-badge"><i class="dot-live"></i>最新版 <b data-version>v1.7.3</b></span>
+              <span class="upgrade-tag">球场 TV（Ball TV）全新升级为「老编看球」</span>
+            </div>
+            <p class="hero-lead">
+              自 0.15.9 版之后，历经 <strong data-iterations>115</strong> 个版本迭代，<br>
+              潜心打磨看球功能与使用细节，<br>
+              只为让体育迷真正实现彻底的、完全的电视观赛自由。
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="#p11">获取安装包 ↓</a>
+              <a class="btn btn-outline btn-lg" href="#p02">查看 28 家站源</a>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="shot-frame">
+              <button type="button" class="shot-trigger zoom" aria-label="放大应用截图">
+                <img id="heroTvImg" data-shot-img="live" fetchpriority="high" src="assets/live.png" alt="老编看球正在直播实机界面">
+              </button>
+              <div class="shot-bar">
+                <span class="shot-dot"></span>
+                <span id="heroShotLabel">正在直播 · 多站源同屏汇聚 · 点击放大</span>
+              </div>
+            </div>
+            <div class="seg-tabs" role="group" aria-label="切换应用实机截图">
+              <button type="button" class="seg-btn" aria-pressed="true" data-shot="live" data-label="正在直播 · 多站源同屏汇聚 · 点击放大">正在直播</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-shot="lines" data-label="来源与线路 · 单场多站源自由切 · 点击放大">来源与线路</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-shot="focus" data-label="赛事赛程 · 焦点优先一览全局 · 点击放大">赛事赛程</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-shot="replay" data-label="录像回放 · 隐藏比分防剧透 · 点击放大">录像回放</button>
+            </div>
+          </div>
+        </div>
+
+        <dl class="hero-metrics mosaic-row">
+          <div><dt><b data-iterations>115</b><span>版</span></dt><dd>0.15.9 后持续迭代</dd></div>
+          <div><dt><b data-count>28</b><span>家</span></dt><dd>站源与平台汇聚</dd></div>
+          <div><dt>4.3<span>+</span></dt><dd>新老电视全兼容</dd></div>
+          <div><dt>6<span>套</span></dt><dd>外观主题 · 简繁英</dd></div>
+        </dl>
       </div>
-      <figure><img src="home.png" alt="球场 TV 实机界面，左侧为遥控导航，右侧为带画面预览的赛事卡片"><figcaption>球场 TV 界面示例</figcaption></figure>
     </section>
-    <section class="shell band" aria-label="功能">
-      <article><h2>找比赛</h2><p>用遥控器浏览赛事卡片，按日期、联赛或来源查看赛程，也可以直接搜索球队。</p></article>
-      <article><h2>切线路</h2><p>同一场比赛的可识别来源集中显示。播放遇到问题时，可在播放器内切换线路。</p></article>
-      <article><h2>接着看</h2><p>收藏想看的赛事，从最近观看返回直播，也可以浏览部分来源提供的录像回放。</p></article>
-    </section>
-    <section class="shell section" id="download">
-      <h2>下载安装</h2>
-      <div class="cards">
-        <article><h3>标准版</h3><p class="platform">Android 5.0 及以上</p><p>适合常用电视和盒子。设备性能满足条件时，可开启 AI 画质增强。</p><a class="button" href="https://github.com/laowangbian/balltv/releases/download/v0.15.5/BallTV-0.15.5-standard.apk">下载标准版 APK</a></article>
-        <article><h3>安卓四兼容版</h3><p class="platform">Android 4.4 及以上</p><p>适合旧电视和低配置盒子，减少后台取图和播放缓冲的开销。</p><a class="button" href="https://github.com/laowangbian/balltv/releases/download/v0.15.5/BallTV-0.15.5-android4.apk">下载兼容版 APK</a></article>
+
+    <!-- ================================================================
+         P02 · 01 / 站源多 赛事全（Magpie 风格精致 Logo 墙）
+         ================================================================ -->
+    <section class="page" id="p02">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">01 / 站源多 · 赛事全</span>
+          <h2>将全网免费体育直播源<br>一网打尽、合在一处。</h2>
+          <p class="section-lead">
+            接入<strong>咖啡、西西（原豆包）、JRKAN</strong> 等 <strong data-count>28</strong> 家免费体育直播网站及平台播放源，提供足球、篮球等各类体育直播。<br>
+            这么多网站作为播放源，想看啥就看啥，让你看个够。
+          </p>
+        </header>
+
+        <div class="source-controls reveal" role="group" aria-label="按能力筛选站源">
+          <button type="button" class="filter-pill is-active" data-source-filter="all" aria-pressed="true">全部站源 <em id="cntAll">28</em></button>
+          <button type="button" class="filter-pill" data-source-filter="live" aria-pressed="false">直播源 <em id="cntLive">26</em></button>
+          <button type="button" class="filter-pill" data-source-filter="schedule" aria-pressed="false">赛程源 <em id="cntSchedule">23</em></button>
+          <button type="button" class="filter-pill" data-source-filter="replay" aria-pressed="false">回放源 <em id="cntReplay">20</em></button>
+          <button type="button" class="filter-pill" data-source-filter="danmaku" aria-pressed="false">支持弹幕 <em id="cntDanmaku">11</em></button>
+        </div>
+
+        <div class="logo-wall-wrap reveal" id="sourceMatrix" aria-live="polite">
+          <!-- Populated dynamically with crisp 24px official PNG / SVG emblems -->
+        </div>
+
+        <div class="source-foot reveal">
+          <div class="source-legend">
+            <span><i class="dot-c dot-live-c"></i>直播</span>
+            <span><i class="dot-c dot-sched-c"></i>赛程</span>
+            <span><i class="dot-c dot-replay-c"></i>回放</span>
+            <span><i class="dot-c dot-danmu-c"></i>弹幕</span>
+          </div>
+          <p class="honest-note">
+            注：28 家包含直播站、赛程目录与录像平台入口（支持 11 家直连弹幕与同场借用），各站能力及内容覆盖以站源实际提供为准。
+          </p>
+        </div>
       </div>
-      <p>将 APK 传到电视或盒子上安装。已安装的用户可在「设置与帮助 → 检查更新」升级。</p>
-      <p><a href="https://github.com/laowangbian/balltv/releases/latest">查看最新发布</a> · <a href="https://pan.quark.cn/s/4353e196c729">夸克网盘备用入口</a></p>
     </section>
-    <section class="shell section" id="community">
-      <h2>交流与支持</h2>
-      <p>作者 老网编 · <a href="https://weibo.com/u/1985414793">微博「老网编自留地」</a> · <a href="https://www.zhihu.com/people/baigh">知乎「老网编」</a> · <a href="https://github.com/laowangbian/balltv/issues">反馈问题</a></p>
-      <div class="cards">
-        <details><summary>微信交流分享群</summary><p>扫码加好友，备注「球场 TV」申请加入。扫码加不上时，可搜索 <strong>wangbianlaole</strong>。</p><img class="qr" src="assets/wechat-contact.png" alt="老网编微信好友二维码" loading="lazy"></details>
-        <details><summary>微信赞赏</summary><p>如果球场 TV 对你有帮助，可以扫码自愿赞赏。</p><img class="qr" src="assets/wechat-donation.jpg" alt="老网编微信赞赏二维码" loading="lazy"></details>
+
+    <!-- ================================================================
+         P03 · 02 / 电视大屏使用 · 遥控器自由操控
+         ================================================================ -->
+    <section class="page" id="p03">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">02 / 电视大屏使用 · 遥控器自由操控</span>
+          <h2>真正实现遥控器播放！</h2>
+          <p class="section-lead">
+            这些站源以前只能网页、手机 App 或投屏。<br>
+            <strong>现在，可以在电视上原生播放，用遥控器方便地选择了。</strong>
+          </p>
+        </header>
+
+        <div class="livingroom-stage reveal">
+          <figure class="livingroom-frame">
+            <img loading="lazy" src="assets/remote-livingroom.jpg" alt="在客厅拿起电视遥控器，直接在大屏电视上流畅观看体育比赛直播">
+            <div class="livingroom-overlay">
+              <div class="compare-strip">
+                <div class="compare-item is-before">
+                  <span>以前看这些站源</span>
+                  <strong>网页点选 · 手机小屏 · 折腾投屏</strong>
+                </div>
+                <div class="compare-arrow" aria-hidden="true">→</div>
+                <div class="compare-item is-after">
+                  <span>现在用「老编看球」</span>
+                  <strong>电视原生大屏 · 遥控器直接选球播放</strong>
+                </div>
+              </div>
+              <div class="remote-bar">
+                <div class="seg-tabs seg-tabs-compact" role="group" aria-label="选择遥控器按键查看用法">
+                  <button type="button" class="seg-btn" aria-pressed="true" data-key="方向键在比赛卡片与筛选栏之间顺畅移动，选中想看的那一场。">方向键</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-key="按确定键直接进入播放，播放中按确定键唤出底部控制栏。">确定</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-key="播放中按菜单键一键呼出「来源与线路」，随时切换站源或信号。">菜单</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-key="列表翻得再深，按一次返回键就能迅速回到顶部筛选栏。">返回</button>
+                </div>
+                <p class="remote-desc" aria-live="polite">方向键在比赛卡片与筛选栏之间顺畅移动，选中想看的那一场。</p>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <div class="bento-mosaic cols-3 reveal">
+          <div class="mosaic-cell">
+            <span class="cell-tag is-mint">原生支持 · 核心场景</span>
+            <ul class="tag-list">
+              <li>安卓电视</li>
+              <li>安卓盒子</li>
+              <li>安卓投影仪</li>
+            </ul>
+          </div>
+          <div class="mosaic-cell">
+            <span class="cell-tag is-cyan">同时支持</span>
+            <ul class="tag-list">
+              <li>安卓手机</li>
+              <li>安卓平板</li>
+              <li>安卓车机</li>
+              <li>安卓模拟器</li>
+            </ul>
+          </div>
+          <div class="mosaic-cell">
+            <span class="cell-tag is-gold">单一安装包 · 照顾老设备</span>
+            <p>最低兼容 <strong>Android 4.3（API 18）</strong>，客厅老电视与低配盒子也能顺畅安装、用遥控器轻松操作。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P04 · 03 / 丰富的播放源和播放效果设置
+         ================================================================ -->
+    <section class="page" id="p04">
+      <div class="container exhibit reveal">
+        <header class="section-head">
+          <span class="eyebrow">03 / 丰富的播放源和播放效果设置</span>
+          <h2>多站源、多信号自由切，<br>优质高清自动靠前。</h2>
+          <p class="section-lead">
+            单场直播比赛支持<strong>不同站源、站源内不同信号</strong>，优质高清信号自动靠前，也可手动切换。内置画质、画面比例与增强效果设置，并支持直播实时弹幕开关。
+          </p>
+          <p class="honest-note">（GPU 锐化与 AI 增强效果见仁见智，清晰度与赛事覆盖范围取决于站源）</p>
+        </header>
+
+        <div class="showcase">
+          <div class="shot-frame">
+            <button type="button" class="shot-trigger zoom" aria-label="放大播放与线路切换截图">
+              <img loading="lazy" decoding="async" data-shot-img="lines" src="assets/lines.png" alt="老编看球单场多站源来源与线路切换界面">
+            </button>
+            <div class="shot-bar">
+              <span class="shot-dot"></span>
+              <span class="shot-caption">单场多站源自由切换 · 点击放大查看细节</span>
+            </div>
+          </div>
+          <div class="seg-tabs" role="group" aria-label="切换播放与弹幕实机截图">
+            <button type="button" class="seg-btn" aria-pressed="true" data-shot="lines" data-label="单场多站源自由切换 · 点击放大查看细节" data-note="按菜单键打开「来源与线路」，同一场比赛的多个站源与多路高清信号整齐排开，优质线路自动靠前。">多站选线</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-shot="football-lines" data-label="同场切换不同站源 · 随时换路解说 · 点击放大" data-note="左右点选不同站源标签即可查看该站提供的全部原生与备用线路，卡顿或想换解说时随时切换。">自由换源</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-shot="comments" data-label="实时弹幕设置 · 支持同场借弹幕 · 点击放大" data-note="支持随时开关直播实时弹幕，可调字号、透明度与显示区域；当前线路没弹幕时也能借用同场其他来源弹幕。">实时弹幕</button>
+          </div>
+          <p class="shot-note" aria-live="polite">按菜单键打开「来源与线路」，同一场比赛的多个站源与多路高清信号整齐排开，优质线路自动靠前。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P05 · 04 / 强大的回放能力
+         ================================================================ -->
+    <section class="page" id="p05">
+      <div class="container exhibit exhibit-rev reveal">
+        <header class="section-head">
+          <span class="eyebrow">04 / 强大的回放能力</span>
+          <h2>回放、回看精彩，<br>藏起比分，当成直播来看。</h2>
+          <p class="section-lead">
+            聚合 <strong>20 家</strong>回放源，支持主流赛事全场回放与集锦；<strong>可倍速、可快进、可隐藏比分</strong>，错过深夜直播也能毫无剧透地当成直播看。
+          </p>
+        </header>
+
+        <div class="showcase">
+          <div class="shot-frame">
+            <button type="button" class="shot-trigger zoom" aria-label="放大录像回放界面截图">
+              <img loading="lazy" decoding="async" data-shot-img="replay" src="assets/replay.png" alt="老编看球录像回放列表与隐藏比分界面">
+            </button>
+            <div class="shot-bar">
+              <span class="shot-dot"></span>
+              <span class="shot-caption">录像回放 · 完赛比分默认隐藏防剧透 · 点击放大</span>
+            </div>
+          </div>
+          <div class="seg-tabs" role="group" aria-label="切换录像回放实机截图">
+            <button type="button" class="seg-btn" aria-pressed="true" data-shot="replay" data-label="录像回放 · 完赛比分默认隐藏防剧透 · 点击放大" data-note="热门赛事回放自动靠前，默认隐藏完赛比分，按菜单键或长按可单独查看某一场比分。">回放防剧透</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-shot="replay-native" data-label="1080P 全场回放 · 支持倍速、快进与断点续播 · 点击放大" data-note="支持快进、快退、多档倍速播放、断点续播及多回放源切换，部分平台回放还支持同步历史弹幕。">倍速与快进</button>
+          </div>
+          <p class="shot-note" aria-live="polite">热门赛事回放自动靠前，默认隐藏完赛比分，按菜单键或长按可单独查看某一场比分。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P06 · 05 / 赛程信息
+         ================================================================ -->
+    <section class="page" id="p06">
+      <div class="container exhibit reveal">
+        <header class="section-head">
+          <span class="eyebrow">05 / 赛程信息</span>
+          <h2>汇聚多家站源赛程，<br>各类比赛一目了然。</h2>
+          <p class="section-lead">
+            可向前、可向后：<strong>过去的选回放，正在进行的看直播，还没开始的收藏起来开赛看。</strong>
+          </p>
+        </header>
+
+        <div class="showcase">
+          <div class="shot-frame">
+            <button type="button" class="shot-trigger zoom" aria-label="放大赛事赛程截图">
+              <img loading="lazy" decoding="async" data-shot-img="focus" src="assets/focus.png" alt="老编看球赛事赛程焦点优先界面">
+            </button>
+            <div class="shot-bar">
+              <span class="shot-dot"></span>
+              <span class="shot-caption">赛事赛程 · 焦点优先一览当天重点对阵 · 点击放大</span>
+            </div>
+          </div>
+          <div class="seg-tabs" role="group" aria-label="切换赛事赛程实机截图">
+            <button type="button" class="seg-btn" aria-pressed="true" data-shot="focus" data-label="赛事赛程 · 焦点优先一览当天重点对阵 · 点击放大" data-note="提供焦点优先、时间轴、按联赛三种排列方式，当天重点焦点战一眼就能找到。">焦点优先</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-shot="basket" data-label="按项目与详细分类缩小范围 · 多来源汇聚 · 点击放大" data-note="可按足球、篮球、NBA、五大联赛、电竞及详细分类自由筛选，查看每场汇聚的站源数量。">分类筛选</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-shot="past" data-label="往期赛程回溯 · 完赛直接选回放且不剧透 · 点击放大" data-note="支持按需展开过去 1 天、3 天并继续向前回溯，已完赛场次隐藏比分并可直接查找回放。">往期赛程</button>
+          </div>
+          <p class="shot-note" aria-live="polite">提供焦点优先、时间轴、按联赛三种排列方式，当天重点焦点战一眼就能找到。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P07 · 06 / 丰富分类 · 自由筛选（保留 8 组官方三帧精灵动画）
+         ================================================================ -->
+    <section class="page" id="p07">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">06 / 丰富分类 · 自由筛选</span>
+          <h2>全网正在进行的比赛直播<br>聚合呈现，自由组合筛选。</h2>
+          <p class="section-lead">
+            赛事全——<strong>篮球、足球、电竞、台球、网球、羽毛球、乒乓球、排球</strong>一应俱全，还涵盖赛车、格斗、橄榄球、冰球、棒球等更多项目。<br>
+            在<strong>直播 / 回放 / 赛程</strong>中，<strong>都可</strong>按照不同的<strong>项目分类、站源</strong>进行组合筛选。
+          </p>
+          <p class="honest-note">（内容受播放源影响，源里没有的球就看不了）</p>
+        </header>
+
+        <div class="dual-filter-sim reveal" aria-label="赛事分类与站源双排组合筛选模拟">
+          <div class="sim-row">
+            <span class="sim-label">赛事分类</span>
+            <div class="sim-chips" id="simSportChips" role="group" aria-label="选择赛事分类">
+              <button type="button" class="sim-chip" data-sim-sport="全部" aria-pressed="false">全部</button>
+              <button type="button" class="sim-chip is-active" data-sim-sport="足球" aria-pressed="true">足球</button>
+              <button type="button" class="sim-chip" data-sim-sport="篮球" aria-pressed="false">篮球</button>
+              <button type="button" class="sim-chip" data-sim-sport="电竞" aria-pressed="false">电竞</button>
+              <button type="button" class="sim-chip" data-sim-sport="台球" aria-pressed="false">台球</button>
+              <button type="button" class="sim-chip" data-sim-sport="网球" aria-pressed="false">网球</button>
+              <button type="button" class="sim-chip" data-sim-sport="羽毛球" aria-pressed="false">羽毛球</button>
+              <button type="button" class="sim-chip" data-sim-sport="乒乓球" aria-pressed="false">乒乓球</button>
+              <button type="button" class="sim-chip" data-sim-sport="排球" aria-pressed="false">排球</button>
+            </div>
+          </div>
+          <div class="sim-row">
+            <span class="sim-label">来源站源</span>
+            <div class="sim-chips" id="simSourceChips" role="group" aria-label="选择来源站源">
+              <button type="button" class="sim-chip is-active" data-sim-src="全部站源" aria-pressed="true">全部站源</button>
+              <button type="button" class="sim-chip" data-sim-src="咖啡" aria-pressed="false"><img src="assets/sources/kafei.png" alt="" width="15" height="15">咖啡</button>
+              <button type="button" class="sim-chip" data-sim-src="西西 (原豆包)" aria-pressed="false"><img src="assets/sources/xixi.png" alt="" width="15" height="15">西西</button>
+              <button type="button" class="sim-chip" data-sim-src="JRKAN" aria-pressed="false"><img src="assets/sources/jrkan.svg" alt="" width="15" height="15">JRKAN</button>
+              <button type="button" class="sim-chip" data-sim-src="74体育 / 球吧" aria-pressed="false"><img src="assets/sources/74.png" alt="" width="15" height="15">74球吧</button>
+              <button type="button" class="sim-chip" data-sim-src="88看球" aria-pressed="false"><img src="assets/sources/88kq.svg" alt="" width="15" height="15">88看球</button>
+              <button type="button" class="sim-chip" data-sim-src="企鹅体育" aria-pressed="false"><img src="assets/sources/qie.png" alt="" width="15" height="15">企鹅体育</button>
+              <button type="button" class="sim-chip" data-sim-src="B站" aria-pressed="false"><img src="assets/sources/bilibili.png" alt="" width="15" height="15">B站</button>
+              <button type="button" class="sim-chip" data-sim-src="虎牙" aria-pressed="false"><img src="assets/sources/huya.png" alt="" width="15" height="15">虎牙</button>
+              <button type="button" class="sim-chip" data-sim-src="斗鱼" aria-pressed="false"><img src="assets/sources/douyu.png" alt="" width="15" height="15">斗鱼</button>
+              <button type="button" class="sim-chip" data-sim-src="快手" aria-pressed="false"><img src="assets/sources/kuaishou.png" alt="" width="15" height="15">快手</button>
+            </div>
+          </div>
+          <div class="sim-status">
+            <span class="sim-badge">当前筛选</span>
+            <span class="combo-result" id="comboResult">足球 × 全部站源 · 直播 / 回放 / 赛程中都可自由组合筛选</span>
+          </div>
+        </div>
+
+        <div class="sports-grid reveal paused" id="sportsGrid">
+          <button type="button" class="sport-card is-selected" data-sport="足球">
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/football.png')" aria-hidden="true"></div></div>
+            <strong>足球</strong>
+            <span>五大联赛 · 欧冠 · 杯赛</span>
+          </button>
+          <button type="button" class="sport-card" data-sport="篮球">
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/basketball.png')" aria-hidden="true"></div></div>
+            <strong>篮球</strong>
+            <span>NBA · CBA · 国际大赛</span>
+          </button>
+          <button type="button" class="sport-card" data-sport="电竞">
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/esports.png')" aria-hidden="true"></div></div>
+            <strong>电竞</strong>
+            <span>支持细分具体游戏</span>
+          </button>
+          <button type="button" class="sport-card" data-sport="台球">
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/snooker.png')" aria-hidden="true"></div></div>
+            <strong>台球</strong>
+            <span>斯诺克 · 中式八球</span>
+          </button>
+          <button type="button" class="sport-card" data-sport="网球">
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/tennis.png')" aria-hidden="true"></div></div>
+            <strong>网球</strong>
+            <span>大满贯 · ATP · WTA</span>
+          </button>
+          <button type="button" class="sport-card" data-sport="羽毛球">
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/badminton.png')" aria-hidden="true"></div></div>
+            <strong>羽毛球</strong>
+            <span>羽联巡回赛 · 大赛</span>
+          </button>
+          <button type="button" class="sport-card" data-sport="乒乓球">
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/table_tennis.png')" aria-hidden="true"></div></div>
+            <strong>乒乓球</strong>
+            <span>WTT · 世乒赛 · 乒超</span>
+          </button>
+          <button type="button" class="sport-card" data-sport="排球">
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/volleyball.png')" aria-hidden="true"></div></div>
+            <strong>排球</strong>
+            <span>世界联赛 · 排超</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P08 · 07 / 收藏与最近观看（Magpie 1px 双格拼接）
+         ================================================================ -->
+    <section class="page" id="p08">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">07 / 收藏与最近观看</span>
+          <h2>把你的最爱收藏起来，<br>或者到最近观看里找回你的记忆。</h2>
+          <p class="section-lead">
+            想看的焦点战提前收藏，开赛直接进入直播；看过或看到一半的赛事自动留在最近观看，回放还能记住上次进度接着看。
+          </p>
+        </header>
+
+        <div class="bento-mosaic cols-2 reveal">
+          <article class="mosaic-cell mosaic-lg">
+            <span class="cell-tag is-mint">☆ 我的收藏</span>
+            <h3>把最爱的比赛先藏起来</h3>
+            <p>
+              在赛程或直播页一键收藏心仪对阵。未开赛时一目了然，开赛后自动衔接可用直播信号，完赛后也能直接查找回放。
+            </p>
+          </article>
+          <article class="mosaic-cell mosaic-lg">
+            <span class="cell-tag is-gold">🕒 最近观看</span>
+            <h3>随时找回你的看球记忆</h3>
+            <p>
+              刚刚看过的直播、昨晚没看完的录像回放都整齐记录在最近观看里；支持回放断点续播，点开就能回到上次停下的地方。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P09 · 08 / 体贴入微的细节功能（Magpie 1px 6格 Bento 精密矩阵）
+         ================================================================ -->
+    <section class="page" id="p09">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">08 / 体贴入微的细节功能</span>
+          <h2>站源可管理，赛事可搜索，<br>处处顺手才叫好用。</h2>
+          <p class="section-lead">
+            从找球、合卡、防剧透、弹幕到老电视的每一帧响应，把看球路上的小麻烦尽量替你挡在外面。
+          </p>
+        </header>
+
+        <div class="bento-mosaic cols-3 reveal">
+          <article class="mosaic-cell">
+            <span class="cell-num">01</span>
+            <h3>站源管理与自愿登录</h3>
+            <p>28 家站源按需启停、随时查看连接诊断与备用入口发现；另支持自愿扫码授权 B站账号（凭证仅存本机）解锁更高清画质与更多体育回放。</p>
+          </article>
+
+          <article class="mosaic-cell">
+            <span class="cell-num">02</span>
+            <h3>跨语言搜索与同场合卡</h3>
+            <p>支持中文队名、简称或英文名搜索；外语站源赛事自动显示规范中文并与国内站源合并展示，一场比赛多路信号不拆散。</p>
+          </article>
+
+          <article class="mosaic-cell">
+            <span class="cell-num">03</span>
+            <h3>完赛比分隐藏防剧透</h3>
+            <p>全局默认隐藏完赛比分，隐藏状态下仍可按菜单键或长按单场揭晓比分，补看深夜回放像看直播一样刺激。</p>
+          </article>
+
+          <article class="mosaic-cell">
+            <span class="cell-num">04</span>
+            <h3>同场借弹幕与多机位收拢</h3>
+            <p>当前线路没有弹幕时，可自动借用同场其他来源弹幕；台球等多球桌同赛事机位自动收拢到一张卡，按桌号展开不刷屏。</p>
+          </article>
+
+          <article class="mosaic-cell">
+            <span class="cell-num">05</span>
+            <h3>应用内直连与加速更新</h3>
+            <p>在「应用设置 → 检查更新」里即可检测新版，支持直连与国内加速一键下载，自动核验原签名后直接覆盖安装。</p>
+          </article>
+
+          <article class="mosaic-cell">
+            <span class="cell-num">06</span>
+            <h3>充分照顾老电视流畅度</h3>
+            <p>分批加载与原地刷新不跳焦，翻深后按一次返回键快速回到顶部筛选栏；精简模式自动省内存，老电视与低配盒子同样顺手。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P10 · 09 / 主题和语言设置
+         ================================================================ -->
+    <section class="page" id="p10">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">09 / 主题和语言设置</span>
+          <h2>默认深浅色与四套清新主题，<br>简繁英语自由切换。</h2>
+          <p class="section-lead">
+            提供默认浅色、深色（及随时间自动切换），以及<strong>平男青、夜赛蓝、看台杏、雾樱粉</strong>四套专属主题；支持<strong>简体中文、繁體中文、English</strong> 与跟随系统自由切换，瞬间生效不重刷站源。
+          </p>
+        </header>
+
+        <div class="theme-studio reveal">
+          <div class="theme-controls">
+            <div class="tc-block">
+              <span class="tc-label">点选查看真实 App 主题界面</span>
+              <div class="theme-swatches" id="themeSwatches" role="radiogroup" aria-label="选择主题查看实机图">
+                <button type="button" class="swatch is-active" data-theme="mint" data-img="assets/theme-mint.png" aria-checked="true">
+                  <i style="background:linear-gradient(135deg,#eef6f0,#2e8f66)"></i><span>平男青</span>
+                </button>
+                <button type="button" class="swatch" data-theme="night" data-img="assets/theme-night.png" aria-checked="false">
+                  <i style="background:linear-gradient(135deg,#0d1b2a,#4da3ff)"></i><span>夜赛蓝</span>
+                </button>
+                <button type="button" class="swatch" data-theme="sand" data-img="assets/theme-sand.png" aria-checked="false">
+                  <i style="background:linear-gradient(135deg,#f6efe2,#b5823b)"></i><span>看台杏</span>
+                </button>
+                <button type="button" class="swatch" data-theme="rose" data-img="assets/theme-rose.png" aria-checked="false">
+                  <i style="background:linear-gradient(135deg,#f1e9ec,#966878)"></i><span>雾樱粉</span>
+                </button>
+                <button type="button" class="swatch" data-theme="dark" data-img="assets/live.png" aria-checked="false">
+                  <i style="background:linear-gradient(135deg,#10141b,#2dd4a0)"></i><span>默认深色</span>
+                </button>
+                <button type="button" class="swatch" data-theme="light" data-img="assets/light.png" aria-checked="false">
+                  <i style="background:linear-gradient(135deg,#f4f7fc,#2563eb)"></i><span>默认浅色</span>
+                </button>
+              </div>
+              <p class="tc-sub">另支持「随时间自动」：07:00–19:00 浅色，夜间自动切换深色。</p>
+            </div>
+
+            <div class="tc-block">
+              <span class="tc-label">简 / 繁 / 英语自由切换</span>
+              <div class="lang-pills" id="langPills">
+                <button type="button" class="lang-btn is-active" data-lang="zh-CN">简体中文</button>
+                <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+                <button type="button" class="lang-btn" data-lang="en">English</button>
+              </div>
+              <p class="tc-sub" id="langPreviewText">简体中文：正在直播 · 赛事赛程 · 录像回放 · 我的收藏 · 最近观看</p>
+            </div>
+          </div>
+
+          <div class="theme-real-stage">
+            <div class="shot-frame">
+              <button type="button" class="shot-trigger zoom" aria-label="放大主题实机截图">
+                <img loading="lazy" id="themeRealImg" src="assets/theme-mint.png" alt="老编看球平男青主题真实电视界面">
+              </button>
+              <div class="shot-bar">
+                <span class="shot-dot"></span>
+                <span id="themeRealCaption">平男青 · 应用实机画面 · 点击放大</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P11 · 10 / 下载安装（国内加速直下 + 五大网盘）
+         ================================================================ -->
+    <section class="page" id="p11">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">10 / 下载安装</span>
+          <h2>单一 APK 安装包，<br>新老电视设备通用。</h2>
+          <p class="section-lead">
+            最新版 <strong data-version>v1.7.3</strong> 采用单一安装包，最低兼容 Android 4.3（API 18），沿用原包名与发行签名，老版本可直接覆盖升级。
+          </p>
+        </header>
+
+        <div class="download-grid reveal">
+          <article class="dl-card dl-primary">
+            <div class="dl-top">
+              <span class="pill pill-gold">国内加速直下</span>
+              <span class="dl-ver"><span data-version>v1.7.3</span> · Android 4.3+</span>
+            </div>
+            <h3>直接下载官方 APK</h3>
+            <p>
+              主按钮已通过国内加速通道代理 GitHub 官方正式包，国内网络点击即下；若遇波动可点下方备用加速、官方原址，或使用右侧五大网盘。
+            </p>
+            <ul class="dl-specs">
+              <li>包名：<code>cn.balltv.portal</code> · 原签名支持覆盖安装</li>
+              <li>适配：安卓电视 / 安卓盒子 / 安卓投影仪 / 手机 / 平板 / 安卓车机 / 安卓模拟器</li>
+            </ul>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-lg" id="directFastBtn" href="#" target="_blank" rel="noopener">国内加速下载 APK ↓</a>
+              <a class="btn btn-outline" id="directMirrorBtn" href="#" target="_blank" rel="noopener">备用加速</a>
+              <a class="btn btn-outline" id="githubReleaseBtn" href="https://github.com/laowangbian/balltv/releases/latest" target="_blank" rel="noopener">GitHub 发布页 ↗</a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-top">
+              <span class="pill pill-mint">国内五大网盘</span>
+              <span class="dl-ver">手机扫码直达</span>
+            </div>
+            <h3>五大网盘备用入口</h3>
+            <p>
+              任选下方常用网盘直达或手机扫码获取安装包，传到电视直接覆盖安装。
+            </p>
+            <div class="drive-tabs" id="driveTabs" role="group" aria-label="选择备用网盘">
+              <button type="button" class="drive-pill is-active" data-drive="quark" aria-pressed="true">夸克网盘</button>
+              <button type="button" class="drive-pill" data-drive="baidu" aria-pressed="false">百度网盘</button>
+              <button type="button" class="drive-pill" data-drive="uc" aria-pressed="false">UC 网盘</button>
+              <button type="button" class="drive-pill" data-drive="xunlei" aria-pressed="false">迅雷云盘</button>
+              <button type="button" class="drive-pill" data-drive="mobile" aria-pressed="false">移动云盘</button>
+            </div>
+            <div class="quark-row">
+              <button type="button" class="qr-thumb" id="driveQrBtn" data-zoom-src="assets/quark-download.png" data-zoom-title="夸克网盘下载入口" data-zoom-desc="扫码进入夸克网盘获取「老编看球」安装包">
+                <img loading="lazy" id="driveQrImg" src="assets/quark-download.png" alt="夸克网盘下载二维码">
+                <span>点击放大扫码</span>
+              </button>
+              <div class="quark-info">
+                <div class="drive-action-row">
+                  <a class="btn btn-mint" id="driveOpenLink" href="https://pan.quark.cn/s/4353e196c729" target="_blank" rel="noopener">打开夸克网盘 ↗</a>
+                  <button type="button" class="drive-code-btn" id="driveCodeBtn" hidden>提取码：<code></code></button>
+                </div>
+                <p id="driveHint">夸克网盘无需提取码。支持 U 盘拷贝、局域网快传或电视助手推送 APK 安装。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bento-mosaic cols-3 steps-mosaic reveal">
+          <div class="mosaic-cell">
+            <span class="cell-num">01</span>
+            <h3>下载 APK</h3>
+            <p>点上方国内加速直下，或通过五大网盘获取安装包</p>
+          </div>
+          <div class="mosaic-cell">
+            <span class="cell-num">02</span>
+            <h3>传至电视</h3>
+            <p>通过 U 盘、手机快传或电视助手传到电视 / 盒子</p>
+          </div>
+          <div class="mosaic-cell">
+            <span class="cell-num">03</span>
+            <h3>安装观看</h3>
+            <p>原签名覆盖安装，拿起遥控器即可畅快看球</p>
+          </div>
+        </div>
+
+        <div class="faq-list reveal">
+          <details>
+            <summary>老电视和 Android 4 盒子还能正常安装吗？</summary>
+            <p>可以。新版采用单一安装包，最低支持 Android 4.3（API 18），并根据设备性能自动调整后台刷新与缓存预算，老电视也能直接覆盖安装使用。</p>
+          </details>
+          <details>
+            <summary>为什么个别赛事找不到？</summary>
+            <p>「老编看球」聚合第三方公开站源目录与播放入口，赛事覆盖与录像范围取决于各站源实际提供情况。</p>
+          </details>
+          <details>
+            <summary>为什么我感觉画质不够清晰？</summary>
+            <p>「老编看球」的核心理念是通过尽可能全面聚合各个站源，来提供丰富、稳定的内容；画质是由站源自身决定，遇到卡顿或画质不理想时，可按遥控器菜单键尝试切换站源信号。也可尝试画质增强功能，聊胜于无、见仁见智。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         P12 · 11 / 交流与赞赏支持
+         ================================================================ -->
+    <section class="page page-community" id="p12">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">11 / 交流与支持</span>
+          <h2>欢迎与老编交流，<br>以及赞赏支持老编。</h2>
+          <p class="section-lead">
+            「老编看球」由老网编持续开发维护。欢迎加入球迷交流群反馈建议、分享看球体验，如果这款软件对你有帮助，也欢迎自愿赞赏支持老编。
+          </p>
+        </header>
+
+        <div class="social-strip reveal">
+          <a class="social-chip" href="https://weibo.com/u/1985414793" target="_blank" rel="noopener">
+            <svg class="social-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#E6162D"/><path d="M10.4 16.9c-2.9.3-5.4-1-5.6-2.9-.2-1.9 1.9-3.7 4.8-4 2.9-.3 5.4 1 5.6 2.9.2 1.9-1.9 3.7-4.8 4zm6.4-7.6c-.3-.1-.6-.2-.4-.6.3-.9.3-1.6 0-2.1-.6-.9-2.2-.8-4.1-.1 0 0-.6.3-.4-.2.3-.9.2-1.7-.2-2.1-1-.9-3.5 0-5.7 2.2C4.3 8.1 3.3 9.9 3.3 11.4c0 3 3.8 4.8 7.6 4.8 4.9 0 8.2-2.9 8.2-5.1 0-1.4-1.2-2.2-2.3-1.8zm-7.5 5.9c-1.5.2-2.9-.5-3-1.6-.2-1 .9-2 2.4-2.2 1.5-.2 2.9.5 3 1.6.2 1-.9 2-2.4 2.2zm-.2-1.1c-.5.1-.9-.1-1-.5-.1-.4.3-.7.8-.8.5-.1.9.1 1 .5.1.4-.3.7-.8.8zm8.6-7.7c1.6.4 2.7 1.7 2.6 3.3l-.9-.1c.1-1.1-.6-2-1.8-2.3l.1-.9zm-.5 1.7c.9.2 1.5 1 1.4 1.9l-.9-.1c0-.5-.3-.9-.8-1l.3-.8z" fill="#fff"/></svg>
+            <strong>微博</strong><span>老网编自留地 ↗</span>
+          </a>
+          <a class="social-chip" href="https://www.zhihu.com/people/baigh" target="_blank" rel="noopener">
+            <svg class="social-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0066FF"/><text x="12" y="16.8" text-anchor="middle" fill="#fff" font-family="PingFang SC,Microsoft YaHei UI,sans-serif" font-weight="800" font-size="13">知</text></svg>
+            <strong>知乎</strong><span>老网编 ↗</span>
+          </a>
+          <a class="social-chip" href="https://github.com/laowangbian/balltv/issues" target="_blank" rel="noopener">
+            <svg class="social-svg social-github" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.475 2 2 6.475 2 12c0 4.425 2.862 8.162 6.837 9.487.5.088.688-.212.688-.475 0-.237-.013-1.025-.013-1.862-2.512.462-3.162-.613-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.337 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.087.387-1.987 1.025-2.687-.1-.25-.45-1.275.1-2.65 0 0 .837-.263 2.75 1.025a9.3 9.3 0 0 1 2.5-.338c.85 0 1.7.113 2.5.338 1.912-1.3 2.75-1.025 2.75-1.025.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.575.688.475A10.01 10.01 0 0 0 22 12c0-5.525-4.475-10-10-10z"/></svg>
+            <strong>问题反馈</strong><span>提交建议与反馈 ↗</span>
+          </a>
+          <div class="social-platforms" aria-label="其他关注平台">
+            <img src="assets/icon-channels.png" alt="视频号" width="20" height="20" loading="lazy">
+            <img src="assets/icon-bilibili.png" alt="B站" width="20" height="20" loading="lazy">
+            <img src="assets/icon-kuaishou.png" alt="快手" width="20" height="20" loading="lazy">
+            <img src="assets/icon-douyin.png" alt="抖音" width="20" height="20" loading="lazy">
+            <img src="assets/icon-xiaohongshu.png" alt="小红书" width="20" height="20" loading="lazy">
+            <span>视频号 / B站 / 快手 / 抖音 / 小红书 搜「老网编」</span>
+          </div>
+        </div>
+
+        <div class="qr-cards reveal">
+          <article class="qr-card">
+            <div class="qr-card-copy">
+              <span class="pill pill-mint">球迷交流</span>
+              <h3>微信交流分享群</h3>
+              <p>
+                扫码添加老网编微信好友，备注<strong>「老编看球」</strong>申请加入交流群。扫码加不上时，可直接在微信搜索另一个微信号添加：
+              </p>
+              <div class="copy-row">
+                <code id="wxId">wangbianlaole</code>
+                <button type="button" class="copy-btn" id="copyWxBtn">复制微信号</button>
+              </div>
+            </div>
+            <button type="button" class="qr-box" data-zoom-src="assets/contact.png" data-zoom-title="老网编微信好友二维码" data-zoom-desc="扫码添加好友，备注「老编看球」申请入群（微信号：wangbianlaole）">
+              <img src="assets/contact.png" alt="老网编微信好友二维码" loading="lazy">
+              <span>点击查看大图</span>
+            </button>
+          </article>
+
+          <article class="qr-card qr-card-dual">
+            <div class="qr-card-copy">
+              <span class="pill pill-gold">赞赏支持</span>
+              <h3>微信 / 支付宝自愿赞赏</h3>
+              <p>
+                如果「老编看球」让你在电视大屏上看球更自在畅快，欢迎扫码自愿赞赏支持老编（完全自愿，不影响应用任何功能）。
+              </p>
+              <span class="warm-note">♥ 感谢每一位体育迷的认可与支持</span>
+            </div>
+            <div class="dual-qr-pair">
+              <button type="button" class="qr-box qr-box-compact" data-zoom-src="assets/donation.jpg" data-zoom-title="微信赞赏支持老编" data-zoom-desc="感谢对「老编看球」的认可与支持！（完全自愿）">
+                <img src="assets/donation.jpg" alt="老网编微信赞赏二维码" loading="lazy">
+                <span class="pay-badge pay-wechat"><i></i>微信赞赏</span>
+              </button>
+              <button type="button" class="qr-box qr-box-compact" data-zoom-src="assets/alipay-donation.png" data-zoom-title="支付宝赞赏支持老编" data-zoom-desc="感谢对「老编看球」的认可与支持！（完全自愿）">
+                <img src="assets/alipay-donation.png" alt="老网编支付宝赞赏二维码" loading="lazy">
+                <span class="pay-badge pay-alipay"><i></i>支付宝赞赏</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <footer class="site-footer reveal">
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="老编看球" width="40" height="40">
+            <div>
+              <strong>老编看球 · Ball TV</strong>
+              <span>电视大屏上，畅快看比赛</span>
+            </div>
+          </div>
+          <div class="footer-legal">
+            <h4>使用与安全</h4>
+            <p>
+              「老编看球」仅做技术聚合，整理第三方公开赛事目录和播放入口。本应用不运营直播、不托管赛事视频，亦不绕过任何付费或版权保护。节目内容、权利和可用性由来源及相关权利方决定。请尊重赛事版权，并遵守所在地法规与相关服务规则。
+            </p>
+            <p class="safety-warn">
+              安全提醒：请勿相信直播画面中的广告和投注推广，勿因此转账、扫码或下载推广软件。
+            </p>
+            <p class="copyright-line">
+              © 2026 老网编 · 老编看球（Ball TV）
+            </p>
+          </div>
+        </footer>
       </div>
     </section>
   </main>
-  <footer class="shell section">
-    <h2>使用与安全</h2>
-    <p>球场 TV 仅做技术聚合，整理第三方公开赛事目录和播放入口。项目不运营直播、不托管赛事视频。节目内容、权利和可用性由来源及相关权利方决定。请尊重赛事版权，并遵守所在地法规与相关服务规则。</p>
-    <p>请勿相信直播中的广告和投注推广，勿因此转账、扫码或下载推广软件。</p>
-  </footer>
+
+  <!-- Lightbox Modal for screenshots & QR codes -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-backdrop" id="lbBackdrop"></div>
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lbClose" aria-label="关闭大图">✕</button>
+      <h3 id="lbTitle"></h3>
+      <div class="zoom-viewport"><img id="lbImg" alt=""></div>
+      <p id="lbDesc"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>

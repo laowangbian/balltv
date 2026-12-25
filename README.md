@@ -1,56 +1,62 @@
-<p align="center"><img src="docs/icon.png" width="104" alt="球场 TV 应用图标"></p>
-<h1 align="center">球场 TV</h1>
-<p align="center">为电视大屏和遥控器设计的体育赛事聚合播放器</p>
-<p align="center"><a href="https://github.com/laowangbian/balltv/releases/latest">下载最新版本</a> · <a href="#安装与更新">安装与更新</a> · <a href="#作者与交流">作者与交流</a> · <a href="#赞赏支持">赞赏支持</a></p>
+<p align="center"><img src="docs/assets/logo.png" width="104" alt="老编看球 Ball TV 应用图标"></p>
+<h1 align="center">老编看球 · Ball TV</h1>
+<p align="center">电视大屏上，畅快看比赛（原「球场 TV」全新升级）</p>
+<p align="center">
+  <a href="https://laowangbian.github.io/balltv/">产品官网</a> ·
+  <a href="https://github.com/laowangbian/balltv/releases/latest">下载最新版本 v1.7.3</a> ·
+  <a href="#安装与更新">安装与更新</a> ·
+  <a href="#作者与交流">作者与交流</a> ·
+  <a href="#赞赏支持">赞赏支持</a>
+</p>
 
-不少民间体育直播网站以手机和电脑浏览器为主。到了电视上，网页按钮难用遥控器操作，赛事入口散落在各处，切换信号也经常要退出重找。球场 TV 把公开赛事目录、赛程与播放线路整理到同一个横屏界面，让你用遥控器找比赛、看赛程、切线路。旧电视和电视盒子可以选用专门优化的安卓四兼容版。
+自 `v0.15.9` 之后，历经 **115** 个版本持续迭代，正式升级为 **「老编看球（Ball TV）」**。聚合 28 家免费体育直播站源与平台入口，原生支持安卓电视、安卓盒子、安卓投影仪与遥控器大屏操作，同时兼容手机、平板、安卓车机与安卓模拟器。
 
-<p align="center"><img src="docs/home.png" width="960" alt="球场 TV 电视首页，左侧为导航，右侧是直播赛事卡片"></p>
-<p align="center"><sub>电视首页界面示例</sub></p>
+<p align="center"><img src="docs/assets/live.png" width="960" alt="老编看球 v1.7.3 电视大屏正在直播界面"></p>
+<p align="center"><sub>老编看球 v1.7.3 电视大屏实机界面（深浅双色 + 4 套专属主题）</sub></p>
 
-## 主要功能
+## 核心亮点
 
-- **用遥控器找比赛**　大屏赛事卡片和清晰焦点，支持球队与联赛搜索，按日期、联赛和来源查看赛程。
-- **同一场比赛集中查看**　合并可识别的重复赛程，将多个来源与线路放在一起。后台核验信号，卡片可显示实际视频抓帧。
-- **播放与个人记录**　支持 HLS 和 FLV 播放、线路切换、收藏、最近观看及部分来源的录像回放。
-- **按设备能力优化画面**　标准版提供可选的 AI 画质增强，按负载自动调整。安卓四兼容版减少后台取图和播放缓冲的开销。
+- **28 家站源一网打尽**：聚合咖啡、西西（原豆包）、JRKAN、74体育/球吧、88看球、大米、海星体育、企鹅体育、B站、虎牙、斗鱼、快手等 28 家站源与平台入口，足球、篮球、电竞、台球、网球、羽毛球、乒乓球、排球等全项目覆盖。
+- **真正实现遥控器大屏播放**：方向键、确定键、菜单键、返回键全链路适配，单场多站源、多路高清信号自动择优靠前，播放中按菜单键一键换源换线路。
+- **强大的回放与防剧透能力**：聚合 20 家回放源，支持倍速播放、快进快退、断点续播与历史弹幕，完赛比分默认隐藏防剧透。
+- **实时弹幕与同场借弹幕**：支持 11 家直连弹幕，当前线路无弹幕时可自动借用同场其他来源弹幕。
+- **赛程聚合与跨语言合卡**：按焦点、时间、分类、站源自由组合筛选，支持中文/简称/英文跨语言搜索与外语赛事规范汉化同场合卡。
+- **6 套主题 · 简繁英三语**：提供默认深浅色（支持随时间自动切换）及平男青、夜赛蓝、看台杏、雾樱粉四套主题，支持简体中文、繁體中文、English 自由切换。
 
 ## 安装与更新
 
-| 版本 | 最低系统 | 适用场景 | 首发 APK |
-| --- | --- | --- | --- |
-| 标准版 | Android 5.0（API 21） | 常用电视和盒子，硬件满足条件时可尝试 AI 增强 | [下载标准版](https://github.com/laowangbian/balltv/releases/download/v0.15.5/BallTV-0.15.5-standard.apk) |
-| 安卓四兼容版 | Android 4.4（API 19） | 旧电视与低配置盒子，优先降低资源占用 | [下载兼容版](https://github.com/laowangbian/balltv/releases/download/v0.15.5/BallTV-0.15.5-android4.apk) |
+最新版 **`v1.7.3`** 采用**单一 APK 安装包**，最低兼容 **Android 4.3（API 18）**，沿用原包名（`cn.balltv.portal`）与原发行签名，旧版本可直接覆盖升级并保留收藏与设置。
 
-从 [GitHub Releases](https://github.com/laowangbian/balltv/releases/latest) 下载对应 APK，传到电视上安装。同包名、同签名的旧版本可覆盖安装，保留设置和收藏。
+- **国内加速直下**：[下载 BallTV-1.7.3.apk（国内加速）](https://gh-proxy.org/https://github.com/laowangbian/balltv/releases/download/v1.7.3/BallTV-1.7.3.apk)
+- **GitHub 官方下载**：[GitHub Releases 最新版](https://github.com/laowangbian/balltv/releases/latest)
+- **应用内一键升级**：已安装 `v1.6.3+` 可直接在 **应用设置 → 检查更新** 一键检测并通过直连/国内加速下载，自动核验签名后覆盖安装。
+- **国内五大网盘备用入口**：
+  - [夸克网盘](https://pan.quark.cn/s/4353e196c729)（无需提取码）
+  - [百度网盘](https://pan.baidu.com/s/1-J6Fkc-QKdExsPJ7FQ69XA?pwd=tisz)（提取码：`tisz`）
+  - [UC 网盘](https://drive.uc.cn/s/af25b99aea484)（无需提取码）
+  - [迅雷云盘](https://pan.xunlei.com/s/VP6958usjV7m3qX12HtySfYMA1?pwd=zk5n)（提取码：`zk5n`）
+  - [移动云盘](https://yun.139.com/shareweb/#/w/i/2yA8MPPuBxid5)（无需提取码）
 
-应用内进入 **设置与帮助 → 检查更新**。发现新版本后，可下载对应 APK，应用校验文件和签名，再打开系统安装器。若电视无法稳定访问 GitHub，可打开[夸克网盘备用入口](https://pan.quark.cn/s/4353e196c729)，按网盘中实际提供的版本手动下载并覆盖安装。
+> 详细图文介绍、28 家站源能力表与扫码入口请访问 [老编看球产品官网](https://laowangbian.github.io/balltv/)。
 
 ## 使用说明与安全
 
-球场 TV 只做技术聚合，整理第三方站点公开提供的赛事目录和播放入口。项目不运营直播服务、不托管赛事节目，也不提供绕过登录、付费或 DRM 的功能。节目内容、播出权限和可用性由各来源及相关权利方决定。使用时请遵守所在地法规和相关服务规则，尊重赛事版权。
+「老编看球」仅做技术聚合，整理第三方公开赛事目录和播放入口。本应用不运营直播服务、不托管赛事视频，亦不绕过任何登录、付费或版权保护。节目内容、权利与可用性由各来源及相关权利方决定，请尊重赛事版权并遵守所在地法规与相关服务规则。
 
-第三方信号可能变更、下线或夹带广告。本应用不提供投注服务。请勿根据直播画面中的广告或投注推广转账、扫码或安装其他软件。作者的交流和赞赏二维码可在应用设置中查看。
+**安全提醒**：请勿相信直播画面中的广告与投注推广，勿因此转账、扫码或下载推广软件。
 
 ## 作者与交流
 
-**老网编** · [微博「老网编自留地」](https://weibo.com/u/1985414793) · [知乎「老网编」](https://www.zhihu.com/people/baigh)
+**老网编** · [微博「老网编自留地」](https://weibo.com/u/1985414793) · [知乎「老网编」](https://www.zhihu.com/people/baigh) · [问题与建议反馈（Issues）](https://github.com/laowangbian/balltv/issues)
 
-可在 **设置与帮助 → 关于与交流 → 微信与交流分享群** 扫码加微信，备注「球场 TV」申请加入交流群。扫码加不上时，可以搜索 `wangbianlaole`。遇到问题也可在 [Issues](https://github.com/laowangbian/balltv/issues) 反馈电视型号、Android 版本和复现步骤。
+- 视频号 / B站 / 快手 / 抖音 / 小红书 搜索 **「老网编」**。
+- 微信交流分享群：在应用内 **应用设置 → 与我交流** 或 [产品官网](https://laowangbian.github.io/balltv/#p12) 扫码添加老网编微信好友，备注「老编看球」申请入群；扫码加不上时，可直接在微信搜索另一个微信号添加：`wangbianlaole`。
 
 ## 赞赏支持
 
-如果球场 TV 对你有帮助，可以用微信扫码自愿赞赏。应用内入口为 **设置与帮助 → 赞赏支持**。
+如果「老编看球」让你在电视大屏上看球更自在畅快，欢迎自愿赞赏支持老编（完全自愿，不影响应用任何功能）。应用内入口为 **应用设置 → 赞赏支持**。
 
-<p align="center"><img src="shared/assets/wechat-donation.jpg" width="240" alt="老网编微信赞赏二维码"></p>
-
-## 从源码构建
-
-使用 JDK 17 和 Android SDK 34。两个版本各有独立的 Gradle 项目，共用 `shared/` 中的更新和作者信息界面。
-
-```sh
-./standard/gradlew -p standard assembleRelease testDebugUnitTest lintDebug
-./android4/gradlew -p android4 assembleRelease testDebugUnitTest lintDebug
-```
-
-Windows 下使用对应目录的 `gradlew.bat`。自建 APK 需自行签名。各第三方组件的许可证和声明在 `standard/third-party/` 与 `android4/third-party/`。
+<p align="center">
+  <img src="docs/assets/donation.jpg" width="220" alt="微信赞赏支持老编">&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/assets/alipay-donation.png" width="220" alt="支付宝赞赏支持老编">
+</p>
