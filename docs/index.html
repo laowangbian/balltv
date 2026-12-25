@@ -7,6 +7,7 @@
   <meta name="description" content="老编看球（Ball TV）——电视大屏上，畅快看比赛。接入咖啡、西西（原豆包）、JRKAN 等 28 家免费体育直播站源与平台，原生支持安卓电视与遥控器。">
   <title>老编看球 · Ball TV — 电视大屏上，畅快看比赛</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preload" as="image" href="assets/logo.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/live.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,7 +18,7 @@
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#p01" aria-label="返回顶部 老编看球 Ball TV">
-        <img class="brand-logo" src="assets/logo.png" alt="老编看球徽章" width="32" height="32">
+        <img class="brand-logo" src="assets/logo.webp" alt="老编看球徽章" width="32" height="32" fetchpriority="high">
         <span class="brand-text">
           <strong>老编看球</strong>
           <small>Ball TV</small>
@@ -87,7 +88,7 @@
         <div class="hero-split">
           <div class="hero-copy">
             <div class="brand-hero-lockup">
-              <img class="hero-logo" src="assets/logo.png" alt="老编看球 Ball TV 官方徽章" width="82" height="82">
+              <img class="hero-logo" src="assets/logo.webp" alt="老编看球 Ball TV 官方徽章" width="82" height="82" fetchpriority="high">
               <div class="hero-wordmark">
                 <h1>老编看球</h1>
                 <span class="hero-subbrand">Ball TV</span>
@@ -398,42 +399,42 @@
 
         <div class="sports-grid reveal paused" id="sportsGrid">
           <button type="button" class="sport-card is-selected" data-sport="足球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/football.webp')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" data-sprite="assets/football.webp" aria-hidden="true"></div></div>
             <strong>足球</strong>
             <span>五大联赛 · 欧冠 · 杯赛</span>
           </button>
           <button type="button" class="sport-card" data-sport="篮球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/basketball.webp')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" data-sprite="assets/basketball.webp" aria-hidden="true"></div></div>
             <strong>篮球</strong>
             <span>NBA · CBA · 国际大赛</span>
           </button>
           <button type="button" class="sport-card" data-sport="电竞">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/esports.webp')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" data-sprite="assets/esports.webp" aria-hidden="true"></div></div>
             <strong>电竞</strong>
             <span>支持细分具体游戏</span>
           </button>
           <button type="button" class="sport-card" data-sport="台球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/snooker.webp')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" data-sprite="assets/snooker.webp" aria-hidden="true"></div></div>
             <strong>台球</strong>
             <span>斯诺克 · 中式八球</span>
           </button>
           <button type="button" class="sport-card" data-sport="网球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/tennis.webp')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" data-sprite="assets/tennis.webp" aria-hidden="true"></div></div>
             <strong>网球</strong>
             <span>大满贯 · ATP · WTA</span>
           </button>
           <button type="button" class="sport-card" data-sport="羽毛球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/badminton.webp')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" data-sprite="assets/badminton.webp" aria-hidden="true"></div></div>
             <strong>羽毛球</strong>
             <span>羽联巡回赛 · 大赛</span>
           </button>
           <button type="button" class="sport-card" data-sport="乒乓球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/table_tennis.webp')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" data-sprite="assets/table_tennis.webp" aria-hidden="true"></div></div>
             <strong>乒乓球</strong>
             <span>WTT · 世乒赛 · 乒超</span>
           </button>
           <button type="button" class="sport-card" data-sport="排球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/volleyball.webp')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" data-sprite="assets/volleyball.webp" aria-hidden="true"></div></div>
             <strong>排球</strong>
             <span>世界联赛 · 排超</span>
           </button>
@@ -772,7 +773,7 @@
 
         <footer class="site-footer reveal">
           <div class="footer-brand">
-            <img src="assets/logo.png" alt="老编看球" width="40" height="40">
+            <img loading="lazy" decoding="async" src="assets/logo.webp" alt="老编看球" width="40" height="40">
             <div>
               <strong>老编看球 · Ball TV</strong>
               <span>电视大屏上，畅快看比赛</span>

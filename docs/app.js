@@ -281,12 +281,24 @@
      ------------------------------------------------------------------------ */
   const sportsGrid = document.getElementById('sportsGrid');
   if (sportsGrid) {
+    let spritesLoaded = false;
+    const hydrateSprites = () => {
+      if (spritesLoaded) return;
+      spritesLoaded = true;
+      sportsGrid.querySelectorAll('.sport-sprite[data-sprite]').forEach((el) => {
+        el.style.setProperty('--sprite', `url('${el.dataset.sprite}')`);
+      });
+    };
     if ('IntersectionObserver' in window) {
       const motion = new IntersectionObserver((entries) => {
-        for (const entry of entries) entry.target.classList.toggle('paused', !entry.isIntersecting);
-      });
+        for (const entry of entries) {
+          if (entry.isIntersecting) hydrateSprites();
+          entry.target.classList.toggle('paused', !entry.isIntersecting);
+        }
+      }, { rootMargin: '400px 0px' });
       motion.observe(sportsGrid);
     } else {
+      hydrateSprites();
       sportsGrid.classList.remove('paused');
     }
   }
