@@ -120,7 +120,10 @@
   function syncThemedShots() {
     document.querySelectorAll('img[data-shot-img]').forEach((img) => {
       const key = img.dataset.shotImg;
-      if (key) img.src = shotPath(key);
+      if (!key) return;
+      const next = shotPath(key);
+      if (img.dataset.src) img.dataset.src = next;
+      else img.src = next;
     });
   }
 
@@ -243,7 +246,7 @@
                 .join('');
               return `
                 <div class="logo-item" data-caps="${s.caps.join(',')}" title="${s.name} · ${s.caps.map((c) => DOT_TITLE[c]).join(' / ')}">
-                  <img class="logo-icon" src="${s.icon}" alt="${s.name}" width="24" height="24" loading="lazy" decoding="async">
+                  <img class="logo-icon" data-src="${s.icon}" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="${s.name}" width="24" height="24" decoding="async">
                   <span class="logo-name">${s.name}</span>
                   <span class="cap-dots" aria-hidden="true">${dots}</span>
                 </div>`;
@@ -255,6 +258,32 @@
     sourceMatrix.innerHTML =
       renderGroup('体育直播、赛程与录像站源', SOURCES.filter((s) => s.group === 'sports')) +
       renderGroup('综合视频与赛事平台', SOURCES.filter((s) => s.group === 'platform'));
+
+    /* Strict section-scoped lazy hydration: keeps initial Hero to 2 images so tab spinner stops immediately */
+    const hydrateSectionImgs = (root) => {
+      root.querySelectorAll('img[data-src]').forEach((img) => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const imgIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              hydrateSectionImgs(entry.target);
+              imgIo.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '220px 0px' }
+      );
+      pages.forEach((sec) => {
+        if (sec.querySelector('img[data-src]')) imgIo.observe(sec);
+      });
+    } else {
+      hydrateSectionImgs(document);
+    }
 
     const items = Array.from(sourceMatrix.querySelectorAll('.logo-item'));
     const filterBtns = Array.from(document.querySelectorAll('[data-source-filter]'));

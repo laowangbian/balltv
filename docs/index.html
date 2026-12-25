@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0b0c">
   <meta name="description" content="老编看球（Ball TV）——电视大屏上，畅快看比赛。接入咖啡、西西（原豆包）、JRKAN 等 28 家免费体育直播站源与平台，原生支持安卓电视与遥控器。">
   <title>老编看球 · Ball TV — 电视大屏上，畅快看比赛</title>
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" as="image" href="assets/logo.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/live.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
@@ -194,7 +194,7 @@
 
         <div class="livingroom-stage reveal">
           <figure class="livingroom-frame">
-            <img loading="lazy" decoding="async" src="assets/remote-livingroom.webp" alt="在客厅拿起电视遥控器，直接在大屏电视上流畅观看体育比赛直播">
+            <img decoding="async" data-src="assets/remote-livingroom.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="在客厅拿起电视遥控器，直接在大屏电视上流畅观看体育比赛直播">
             <div class="livingroom-overlay">
               <div class="compare-strip">
                 <div class="compare-item is-before">
@@ -263,7 +263,7 @@
         <div class="showcase">
           <div class="shot-frame">
             <button type="button" class="shot-trigger zoom" aria-label="放大播放与线路切换截图">
-              <img loading="lazy" decoding="async" data-shot-img="lines" src="assets/lines.webp" alt="老编看球单场多站源来源与线路切换界面">
+              <img decoding="async" data-shot-img="lines" data-src="assets/lines.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="老编看球单场多站源来源与线路切换界面">
             </button>
             <div class="shot-bar">
               <span class="shot-dot"></span>
@@ -296,7 +296,7 @@
         <div class="showcase">
           <div class="shot-frame">
             <button type="button" class="shot-trigger zoom" aria-label="放大录像回放界面截图">
-              <img loading="lazy" decoding="async" data-shot-img="replay" src="assets/replay.webp" alt="老编看球录像回放列表与隐藏比分界面">
+              <img decoding="async" data-shot-img="replay" data-src="assets/replay.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="老编看球录像回放列表与隐藏比分界面">
             </button>
             <div class="shot-bar">
               <span class="shot-dot"></span>
@@ -328,7 +328,7 @@
         <div class="showcase">
           <div class="shot-frame">
             <button type="button" class="shot-trigger zoom" aria-label="放大赛事赛程截图">
-              <img loading="lazy" decoding="async" data-shot-img="focus" src="assets/focus.webp" alt="老编看球赛事赛程焦点优先界面">
+              <img decoding="async" data-shot-img="focus" data-src="assets/focus.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="老编看球赛事赛程焦点优先界面">
             </button>
             <div class="shot-bar">
               <span class="shot-dot"></span>
@@ -379,16 +379,16 @@
             <span class="sim-label">来源站源</span>
             <div class="sim-chips" id="simSourceChips" role="group" aria-label="选择来源站源">
               <button type="button" class="sim-chip is-active" data-sim-src="全部站源" aria-pressed="true">全部站源</button>
-              <button type="button" class="sim-chip" data-sim-src="咖啡" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/kafei.png" alt="" width="15" height="15">咖啡</button>
-              <button type="button" class="sim-chip" data-sim-src="西西 (原豆包)" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/xixi.png" alt="" width="15" height="15">西西</button>
-              <button type="button" class="sim-chip" data-sim-src="JRKAN" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/jrkan.svg" alt="" width="15" height="15">JRKAN</button>
-              <button type="button" class="sim-chip" data-sim-src="74体育 / 球吧" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/74.png" alt="" width="15" height="15">74球吧</button>
-              <button type="button" class="sim-chip" data-sim-src="88看球" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/88kq.svg" alt="" width="15" height="15">88看球</button>
-              <button type="button" class="sim-chip" data-sim-src="企鹅体育" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/qie.png" alt="" width="15" height="15">企鹅体育</button>
-              <button type="button" class="sim-chip" data-sim-src="B站" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/bilibili.png" alt="" width="15" height="15">B站</button>
-              <button type="button" class="sim-chip" data-sim-src="虎牙" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/huya.png" alt="" width="15" height="15">虎牙</button>
-              <button type="button" class="sim-chip" data-sim-src="斗鱼" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/douyu.png" alt="" width="15" height="15">斗鱼</button>
-              <button type="button" class="sim-chip" data-sim-src="快手" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/kuaishou.png" alt="" width="15" height="15">快手</button>
+              <button type="button" class="sim-chip" data-sim-src="咖啡" aria-pressed="false"><img decoding="async" data-src="assets/sources/kafei.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">咖啡</button>
+              <button type="button" class="sim-chip" data-sim-src="西西 (原豆包)" aria-pressed="false"><img decoding="async" data-src="assets/sources/xixi.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">西西</button>
+              <button type="button" class="sim-chip" data-sim-src="JRKAN" aria-pressed="false"><img decoding="async" data-src="assets/sources/jrkan.svg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">JRKAN</button>
+              <button type="button" class="sim-chip" data-sim-src="74体育 / 球吧" aria-pressed="false"><img decoding="async" data-src="assets/sources/74.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">74球吧</button>
+              <button type="button" class="sim-chip" data-sim-src="88看球" aria-pressed="false"><img decoding="async" data-src="assets/sources/88kq.svg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">88看球</button>
+              <button type="button" class="sim-chip" data-sim-src="企鹅体育" aria-pressed="false"><img decoding="async" data-src="assets/sources/qie.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">企鹅体育</button>
+              <button type="button" class="sim-chip" data-sim-src="B站" aria-pressed="false"><img decoding="async" data-src="assets/sources/bilibili.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">B站</button>
+              <button type="button" class="sim-chip" data-sim-src="虎牙" aria-pressed="false"><img decoding="async" data-src="assets/sources/huya.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">虎牙</button>
+              <button type="button" class="sim-chip" data-sim-src="斗鱼" aria-pressed="false"><img decoding="async" data-src="assets/sources/douyu.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">斗鱼</button>
+              <button type="button" class="sim-chip" data-sim-src="快手" aria-pressed="false"><img decoding="async" data-src="assets/sources/kuaishou.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="15" height="15">快手</button>
             </div>
           </div>
           <div class="sim-status">
@@ -581,7 +581,7 @@
           <div class="theme-real-stage">
             <div class="shot-frame">
               <button type="button" class="shot-trigger zoom" aria-label="放大主题实机截图">
-                <img loading="lazy" decoding="async" id="themeRealImg" src="assets/theme-mint.webp" alt="老编看球平男青主题真实电视界面">
+                <img decoding="async" id="themeRealImg" data-src="assets/theme-mint.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="老编看球平男青主题真实电视界面">
               </button>
               <div class="shot-bar">
                 <span class="shot-dot"></span>
@@ -645,7 +645,7 @@
             </div>
             <div class="quark-row">
               <button type="button" class="qr-thumb" id="driveQrBtn" data-zoom-src="assets/quark-download.png" data-zoom-title="夸克网盘下载入口" data-zoom-desc="扫码进入夸克网盘获取「老编看球」安装包">
-                <img loading="lazy" id="driveQrImg" src="assets/quark-download.png" alt="夸克网盘下载二维码">
+                <img decoding="async" id="driveQrImg" data-src="assets/quark-download.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="夸克网盘下载二维码">
                 <span>点击放大扫码</span>
               </button>
               <div class="quark-info">
@@ -721,11 +721,11 @@
             <strong>问题反馈</strong><span>提交建议与反馈 ↗</span>
           </a>
           <div class="social-platforms" aria-label="其他关注平台">
-            <img src="assets/icon-channels.png" alt="视频号" width="20" height="20" loading="lazy">
-            <img src="assets/icon-bilibili.png" alt="B站" width="20" height="20" loading="lazy">
-            <img src="assets/icon-kuaishou.png" alt="快手" width="20" height="20" loading="lazy">
-            <img src="assets/icon-douyin.png" alt="抖音" width="20" height="20" loading="lazy">
-            <img src="assets/icon-xiaohongshu.png" alt="小红书" width="20" height="20" loading="lazy">
+            <img data-src="assets/icon-channels.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="视频号" width="20" height="20" decoding="async">
+            <img data-src="assets/icon-bilibili.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="B站" width="20" height="20" decoding="async">
+            <img data-src="assets/icon-kuaishou.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="快手" width="20" height="20" decoding="async">
+            <img data-src="assets/icon-douyin.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="抖音" width="20" height="20" decoding="async">
+            <img data-src="assets/icon-xiaohongshu.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="小红书" width="20" height="20" decoding="async">
             <span>视频号 / B站 / 快手 / 抖音 / 小红书 搜「老网编」</span>
           </div>
         </div>
@@ -744,7 +744,7 @@
               </div>
             </div>
             <button type="button" class="qr-box" data-zoom-src="assets/contact.png" data-zoom-title="老网编微信好友二维码" data-zoom-desc="扫码添加好友，备注「老编看球」申请入群（微信号：wangbianlaole）">
-              <img src="assets/contact.png" alt="老网编微信好友二维码" loading="lazy">
+              <img data-src="assets/contact.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="老网编微信好友二维码" decoding="async">
               <span>点击查看大图</span>
             </button>
           </article>
@@ -760,11 +760,11 @@
             </div>
             <div class="dual-qr-pair">
               <button type="button" class="qr-box qr-box-compact" data-zoom-src="assets/donation.jpg" data-zoom-title="微信赞赏支持老编" data-zoom-desc="感谢对「老编看球」的认可与支持！（完全自愿）">
-                <img src="assets/donation.jpg" alt="老网编微信赞赏二维码" loading="lazy">
+                <img data-src="assets/donation.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="老网编微信赞赏二维码" decoding="async">
                 <span class="pay-badge pay-wechat"><i></i>微信赞赏</span>
               </button>
               <button type="button" class="qr-box qr-box-compact" data-zoom-src="assets/alipay-donation.png" data-zoom-title="支付宝赞赏支持老编" data-zoom-desc="感谢对「老编看球」的认可与支持！（完全自愿）">
-                <img src="assets/alipay-donation.png" alt="老网编支付宝赞赏二维码" loading="lazy">
+                <img data-src="assets/alipay-donation.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="老网编支付宝赞赏二维码" decoding="async">
                 <span class="pay-badge pay-alipay"><i></i>支付宝赞赏</span>
               </button>
             </div>
