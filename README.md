@@ -11,7 +11,7 @@
 
 自 `v0.15.9` 之后，历经 **115** 个版本持续迭代，正式升级为 **「老编看球（Ball TV）」**。聚合 28 家免费体育直播站源与平台入口，原生支持安卓电视、安卓盒子、安卓投影仪与遥控器大屏操作，同时兼容手机、平板、安卓车机与安卓模拟器。
 
-<p align="center"><img src="docs/assets/live.png" width="960" alt="老编看球 v1.7.3 电视大屏正在直播界面"></p>
+<p align="center"><img src="docs/assets/live.webp" width="960" alt="老编看球 v1.7.3 电视大屏正在直播界面"></p>
 <p align="center"><sub>老编看球 v1.7.3 电视大屏实机界面（深浅双色 + 4 套专属主题）</sub></p>
 
 ## 核心亮点

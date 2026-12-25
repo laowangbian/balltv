@@ -7,6 +7,7 @@
   <meta name="description" content="老编看球（Ball TV）——电视大屏上，畅快看比赛。接入咖啡、西西（原豆包）、JRKAN 等 28 家免费体育直播站源与平台，原生支持安卓电视与遥控器。">
   <title>老编看球 · Ball TV — 电视大屏上，畅快看比赛</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preload" as="image" href="assets/live.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -111,7 +112,7 @@
           <div class="hero-stage">
             <div class="shot-frame">
               <button type="button" class="shot-trigger zoom" aria-label="放大应用截图">
-                <img id="heroTvImg" data-shot-img="live" fetchpriority="high" src="assets/live.png" alt="老编看球正在直播实机界面">
+                <img id="heroTvImg" data-shot-img="live" fetchpriority="high" decoding="async" src="assets/live.webp" alt="老编看球正在直播实机界面">
               </button>
               <div class="shot-bar">
                 <span class="shot-dot"></span>
@@ -192,7 +193,7 @@
 
         <div class="livingroom-stage reveal">
           <figure class="livingroom-frame">
-            <img loading="lazy" src="assets/remote-livingroom.jpg" alt="在客厅拿起电视遥控器，直接在大屏电视上流畅观看体育比赛直播">
+            <img loading="lazy" decoding="async" src="assets/remote-livingroom.webp" alt="在客厅拿起电视遥控器，直接在大屏电视上流畅观看体育比赛直播">
             <div class="livingroom-overlay">
               <div class="compare-strip">
                 <div class="compare-item is-before">
@@ -261,7 +262,7 @@
         <div class="showcase">
           <div class="shot-frame">
             <button type="button" class="shot-trigger zoom" aria-label="放大播放与线路切换截图">
-              <img loading="lazy" decoding="async" data-shot-img="lines" src="assets/lines.png" alt="老编看球单场多站源来源与线路切换界面">
+              <img loading="lazy" decoding="async" data-shot-img="lines" src="assets/lines.webp" alt="老编看球单场多站源来源与线路切换界面">
             </button>
             <div class="shot-bar">
               <span class="shot-dot"></span>
@@ -294,7 +295,7 @@
         <div class="showcase">
           <div class="shot-frame">
             <button type="button" class="shot-trigger zoom" aria-label="放大录像回放界面截图">
-              <img loading="lazy" decoding="async" data-shot-img="replay" src="assets/replay.png" alt="老编看球录像回放列表与隐藏比分界面">
+              <img loading="lazy" decoding="async" data-shot-img="replay" src="assets/replay.webp" alt="老编看球录像回放列表与隐藏比分界面">
             </button>
             <div class="shot-bar">
               <span class="shot-dot"></span>
@@ -326,7 +327,7 @@
         <div class="showcase">
           <div class="shot-frame">
             <button type="button" class="shot-trigger zoom" aria-label="放大赛事赛程截图">
-              <img loading="lazy" decoding="async" data-shot-img="focus" src="assets/focus.png" alt="老编看球赛事赛程焦点优先界面">
+              <img loading="lazy" decoding="async" data-shot-img="focus" src="assets/focus.webp" alt="老编看球赛事赛程焦点优先界面">
             </button>
             <div class="shot-bar">
               <span class="shot-dot"></span>
@@ -377,16 +378,16 @@
             <span class="sim-label">来源站源</span>
             <div class="sim-chips" id="simSourceChips" role="group" aria-label="选择来源站源">
               <button type="button" class="sim-chip is-active" data-sim-src="全部站源" aria-pressed="true">全部站源</button>
-              <button type="button" class="sim-chip" data-sim-src="咖啡" aria-pressed="false"><img src="assets/sources/kafei.png" alt="" width="15" height="15">咖啡</button>
-              <button type="button" class="sim-chip" data-sim-src="西西 (原豆包)" aria-pressed="false"><img src="assets/sources/xixi.png" alt="" width="15" height="15">西西</button>
-              <button type="button" class="sim-chip" data-sim-src="JRKAN" aria-pressed="false"><img src="assets/sources/jrkan.svg" alt="" width="15" height="15">JRKAN</button>
-              <button type="button" class="sim-chip" data-sim-src="74体育 / 球吧" aria-pressed="false"><img src="assets/sources/74.png" alt="" width="15" height="15">74球吧</button>
-              <button type="button" class="sim-chip" data-sim-src="88看球" aria-pressed="false"><img src="assets/sources/88kq.svg" alt="" width="15" height="15">88看球</button>
-              <button type="button" class="sim-chip" data-sim-src="企鹅体育" aria-pressed="false"><img src="assets/sources/qie.png" alt="" width="15" height="15">企鹅体育</button>
-              <button type="button" class="sim-chip" data-sim-src="B站" aria-pressed="false"><img src="assets/sources/bilibili.png" alt="" width="15" height="15">B站</button>
-              <button type="button" class="sim-chip" data-sim-src="虎牙" aria-pressed="false"><img src="assets/sources/huya.png" alt="" width="15" height="15">虎牙</button>
-              <button type="button" class="sim-chip" data-sim-src="斗鱼" aria-pressed="false"><img src="assets/sources/douyu.png" alt="" width="15" height="15">斗鱼</button>
-              <button type="button" class="sim-chip" data-sim-src="快手" aria-pressed="false"><img src="assets/sources/kuaishou.png" alt="" width="15" height="15">快手</button>
+              <button type="button" class="sim-chip" data-sim-src="咖啡" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/kafei.png" alt="" width="15" height="15">咖啡</button>
+              <button type="button" class="sim-chip" data-sim-src="西西 (原豆包)" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/xixi.png" alt="" width="15" height="15">西西</button>
+              <button type="button" class="sim-chip" data-sim-src="JRKAN" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/jrkan.svg" alt="" width="15" height="15">JRKAN</button>
+              <button type="button" class="sim-chip" data-sim-src="74体育 / 球吧" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/74.png" alt="" width="15" height="15">74球吧</button>
+              <button type="button" class="sim-chip" data-sim-src="88看球" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/88kq.svg" alt="" width="15" height="15">88看球</button>
+              <button type="button" class="sim-chip" data-sim-src="企鹅体育" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/qie.png" alt="" width="15" height="15">企鹅体育</button>
+              <button type="button" class="sim-chip" data-sim-src="B站" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/bilibili.png" alt="" width="15" height="15">B站</button>
+              <button type="button" class="sim-chip" data-sim-src="虎牙" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/huya.png" alt="" width="15" height="15">虎牙</button>
+              <button type="button" class="sim-chip" data-sim-src="斗鱼" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/douyu.png" alt="" width="15" height="15">斗鱼</button>
+              <button type="button" class="sim-chip" data-sim-src="快手" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/sources/kuaishou.png" alt="" width="15" height="15">快手</button>
             </div>
           </div>
           <div class="sim-status">
@@ -397,42 +398,42 @@
 
         <div class="sports-grid reveal paused" id="sportsGrid">
           <button type="button" class="sport-card is-selected" data-sport="足球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/football.png')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/football.webp')" aria-hidden="true"></div></div>
             <strong>足球</strong>
             <span>五大联赛 · 欧冠 · 杯赛</span>
           </button>
           <button type="button" class="sport-card" data-sport="篮球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/basketball.png')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/basketball.webp')" aria-hidden="true"></div></div>
             <strong>篮球</strong>
             <span>NBA · CBA · 国际大赛</span>
           </button>
           <button type="button" class="sport-card" data-sport="电竞">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/esports.png')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/esports.webp')" aria-hidden="true"></div></div>
             <strong>电竞</strong>
             <span>支持细分具体游戏</span>
           </button>
           <button type="button" class="sport-card" data-sport="台球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/snooker.png')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/snooker.webp')" aria-hidden="true"></div></div>
             <strong>台球</strong>
             <span>斯诺克 · 中式八球</span>
           </button>
           <button type="button" class="sport-card" data-sport="网球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/tennis.png')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/tennis.webp')" aria-hidden="true"></div></div>
             <strong>网球</strong>
             <span>大满贯 · ATP · WTA</span>
           </button>
           <button type="button" class="sport-card" data-sport="羽毛球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/badminton.png')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/badminton.webp')" aria-hidden="true"></div></div>
             <strong>羽毛球</strong>
             <span>羽联巡回赛 · 大赛</span>
           </button>
           <button type="button" class="sport-card" data-sport="乒乓球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/table_tennis.png')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/table_tennis.webp')" aria-hidden="true"></div></div>
             <strong>乒乓球</strong>
             <span>WTT · 世乒赛 · 乒超</span>
           </button>
           <button type="button" class="sport-card" data-sport="排球">
-            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/volleyball.png')" aria-hidden="true"></div></div>
+            <div class="sprite-stage"><div class="sport-sprite" style="--sprite:url('assets/volleyball.webp')" aria-hidden="true"></div></div>
             <strong>排球</strong>
             <span>世界联赛 · 排超</span>
           </button>
@@ -543,22 +544,22 @@
             <div class="tc-block">
               <span class="tc-label">点选查看真实 App 主题界面</span>
               <div class="theme-swatches" id="themeSwatches" role="radiogroup" aria-label="选择主题查看实机图">
-                <button type="button" class="swatch is-active" data-theme="mint" data-img="assets/theme-mint.png" aria-checked="true">
+                <button type="button" class="swatch is-active" data-theme="mint" data-img="assets/theme-mint.webp" aria-checked="true">
                   <i style="background:linear-gradient(135deg,#eef6f0,#2e8f66)"></i><span>平男青</span>
                 </button>
-                <button type="button" class="swatch" data-theme="night" data-img="assets/theme-night.png" aria-checked="false">
+                <button type="button" class="swatch" data-theme="night" data-img="assets/theme-night.webp" aria-checked="false">
                   <i style="background:linear-gradient(135deg,#0d1b2a,#4da3ff)"></i><span>夜赛蓝</span>
                 </button>
-                <button type="button" class="swatch" data-theme="sand" data-img="assets/theme-sand.png" aria-checked="false">
+                <button type="button" class="swatch" data-theme="sand" data-img="assets/theme-sand.webp" aria-checked="false">
                   <i style="background:linear-gradient(135deg,#f6efe2,#b5823b)"></i><span>看台杏</span>
                 </button>
-                <button type="button" class="swatch" data-theme="rose" data-img="assets/theme-rose.png" aria-checked="false">
+                <button type="button" class="swatch" data-theme="rose" data-img="assets/theme-rose.webp" aria-checked="false">
                   <i style="background:linear-gradient(135deg,#f1e9ec,#966878)"></i><span>雾樱粉</span>
                 </button>
-                <button type="button" class="swatch" data-theme="dark" data-img="assets/live.png" aria-checked="false">
+                <button type="button" class="swatch" data-theme="dark" data-img="assets/live.webp" aria-checked="false">
                   <i style="background:linear-gradient(135deg,#10141b,#2dd4a0)"></i><span>默认深色</span>
                 </button>
-                <button type="button" class="swatch" data-theme="light" data-img="assets/light.png" aria-checked="false">
+                <button type="button" class="swatch" data-theme="light" data-img="assets/light.webp" aria-checked="false">
                   <i style="background:linear-gradient(135deg,#f4f7fc,#2563eb)"></i><span>默认浅色</span>
                 </button>
               </div>
@@ -579,7 +580,7 @@
           <div class="theme-real-stage">
             <div class="shot-frame">
               <button type="button" class="shot-trigger zoom" aria-label="放大主题实机截图">
-                <img loading="lazy" id="themeRealImg" src="assets/theme-mint.png" alt="老编看球平男青主题真实电视界面">
+                <img loading="lazy" decoding="async" id="themeRealImg" src="assets/theme-mint.webp" alt="老编看球平男青主题真实电视界面">
               </button>
               <div class="shot-bar">
                 <span class="shot-dot"></span>

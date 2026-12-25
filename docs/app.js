@@ -114,7 +114,7 @@
   }
 
   function shotPath(shotKey) {
-    return (isLightMode() ? 'assets/light/' : 'assets/') + shotKey + '.png';
+    return (isLightMode() ? 'assets/light/' : 'assets/') + shotKey + '.webp';
   }
 
   function syncThemedShots() {
@@ -243,7 +243,7 @@
                 .join('');
               return `
                 <div class="logo-item" data-caps="${s.caps.join(',')}" title="${s.name} · ${s.caps.map((c) => DOT_TITLE[c]).join(' / ')}">
-                  <img class="logo-icon" src="${s.icon}" alt="${s.name}" width="24" height="24" loading="lazy">
+                  <img class="logo-icon" src="${s.icon}" alt="${s.name}" width="24" height="24" loading="lazy" decoding="async">
                   <span class="logo-name">${s.name}</span>
                   <span class="cap-dots" aria-hidden="true">${dots}</span>
                 </div>`;
