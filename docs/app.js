@@ -259,13 +259,17 @@
       renderGroup('体育直播、赛程与录像站源', SOURCES.filter((s) => s.group === 'sports')) +
       renderGroup('综合视频与赛事平台', SOURCES.filter((s) => s.group === 'platform'));
 
-    /* Strict section-scoped lazy hydration: keeps initial Hero to 2 images so tab spinner stops immediately */
+    /* Strict container-scoped lazy hydration: keeps initial Hero to 2 images so tab spinner stops immediately */
     const hydrateSectionImgs = (root) => {
       root.querySelectorAll('img[data-src]').forEach((img) => {
         img.src = img.dataset.src;
         img.removeAttribute('data-src');
       });
     };
+    const lazyTargets = [
+      sourceMatrix,
+      ...Array.from(document.querySelectorAll('#p03, #p04, #p05, #p06, #p07, #p10, #p11, #p12'))
+    ].filter(Boolean);
     if ('IntersectionObserver' in window) {
       const imgIo = new IntersectionObserver(
         (entries) => {
@@ -276,11 +280,9 @@
             }
           });
         },
-        { rootMargin: '220px 0px' }
+        { rootMargin: '60px 0px' }
       );
-      pages.forEach((sec) => {
-        if (sec.querySelector('img[data-src]')) imgIo.observe(sec);
-      });
+      lazyTargets.forEach((el) => imgIo.observe(el));
     } else {
       hydrateSectionImgs(document);
     }
