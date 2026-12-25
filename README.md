@@ -2,7 +2,7 @@
 <h1 align="center">老编看球 · Ball TV</h1>
 <p align="center">电视大屏上，畅快看比赛（原「球场 TV」全新升级）</p>
 <p align="center">
-  <a href="https://laowangbian.github.io/balltv/">产品官网</a> ·
+  <a href="https://laobiantv.com">产品官网</a> ·
   <a href="https://github.com/laowangbian/balltv/releases/latest">下载最新版本 v1.7.3</a> ·
   <a href="#安装与更新">安装与更新</a> ·
   <a href="#作者与交流">作者与交流</a> ·
@@ -37,7 +37,7 @@
   - [迅雷云盘](https://pan.xunlei.com/s/VP6958usjV7m3qX12HtySfYMA1?pwd=zk5n)（提取码：`zk5n`）
   - [移动云盘](https://yun.139.com/shareweb/#/w/i/2yA8MPPuBxid5)（无需提取码）
 
-> 详细图文介绍、28 家站源能力表与扫码入口请访问 [老编看球产品官网](https://laowangbian.github.io/balltv/)。
+> 详细图文介绍、28 家站源能力表与扫码入口请访问 [老编看球产品官网（laobiantv.com）](https://laobiantv.com)（[GitHub Pages 备用入口](https://laowangbian.github.io/balltv/)）。
 
 ## 使用说明与安全
 
@@ -50,7 +50,7 @@
 **老网编** · [微博「老网编自留地」](https://weibo.com/u/1985414793) · [知乎「老网编」](https://www.zhihu.com/people/baigh) · [问题与建议反馈（Issues）](https://github.com/laowangbian/balltv/issues)
 
 - 视频号 / B站 / 快手 / 抖音 / 小红书 搜索 **「老网编」**。
-- 微信交流分享群：在应用内 **应用设置 → 与我交流** 或 [产品官网](https://laowangbian.github.io/balltv/#p12) 扫码添加老网编微信好友，备注「老编看球」申请入群；扫码加不上时，可直接在微信搜索另一个微信号添加：`wangbianlaole`。
+- 微信交流分享群：在应用内 **应用设置 → 与我交流** 或 [产品官网](https://laobiantv.com/#p12) 扫码添加老网编微信好友，备注「老编看球」申请入群；扫码加不上时，可直接在微信搜索另一个微信号添加：`wangbianlaole`。
 
 ## 赞赏支持
 
