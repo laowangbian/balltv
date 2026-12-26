@@ -5,10 +5,10 @@
      0. Central Release & China Acceleration Config (Edit here on new release)
      ------------------------------------------------------------------------ */
   const RELEASE = {
-    version: 'v1.7.3',
-    iterationsSince0159: 115,
+    version: 'v1.7.7',
+    iterationsSince0159: 119,
     repo: 'laowangbian/balltv',
-    apkFile: 'BallTV-1.7.3.apk',
+    apkFile: 'BallTV-1.7.7.apk',
     fastProxy: 'https://gh-proxy.org/',
     backupProxy: 'https://gh-proxy.com/'
   };
@@ -208,7 +208,7 @@
     { name: '天天看球', icon: 'assets/sources/tiantian.svg', group: 'sports', caps: ['live'] },
     { name: '看球吧', icon: 'assets/sources/kq8.svg', group: 'sports', caps: ['live', 'schedule', 'replay'] },
     { name: '企鹅体育', icon: 'assets/sources/qie.png', group: 'sports', caps: ['live', 'schedule', 'replay'] },
-    { name: '直播吧', icon: 'assets/sources/zhibo8.svg', group: 'sports', caps: ['schedule', 'replay'] },
+    { name: '直播吧', icon: 'assets/sources/zhibo8.svg', group: 'sports', caps: ['live', 'schedule', 'replay'] },
     { name: '雨燕录像', icon: 'assets/sources/yuyan-vod.png', group: 'sports', caps: ['replay'] },
     // 综合视频与赛事平台（4 家）
     { name: 'B站', icon: 'assets/sources/bilibili.png', group: 'platform', caps: ['live', 'schedule', 'replay', 'danmaku'] },

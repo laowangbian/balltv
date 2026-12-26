@@ -3,16 +3,16 @@
 <p align="center">电视大屏上，畅快看比赛（原「球场 TV」全新升级）</p>
 <p align="center">
   <a href="https://laobiantv.com">产品官网</a> ·
-  <a href="https://github.com/laowangbian/balltv/releases/latest">下载最新版本 v1.7.3</a> ·
+  <a href="https://github.com/laowangbian/balltv/releases/latest">下载最新版本 v1.7.7</a> ·
   <a href="#安装与更新">安装与更新</a> ·
   <a href="#作者与交流">作者与交流</a> ·
   <a href="#赞赏支持">赞赏支持</a>
 </p>
 
-自 `v0.15.9` 之后，历经 **115** 个版本持续迭代，正式升级为 **「老编看球（Ball TV）」**。聚合 28 家免费体育直播站源与平台入口，原生支持安卓电视、安卓盒子、安卓投影仪与遥控器大屏操作，同时兼容手机、平板、安卓车机与安卓模拟器。
+自 `v0.15.9` 之后，历经 **119** 个版本持续迭代，正式升级为 **「老编看球（Ball TV）」**。聚合 28 家免费体育直播站源与平台入口，原生支持安卓电视、安卓盒子、安卓投影仪与遥控器大屏操作，同时兼容手机、平板、安卓车机与安卓模拟器。
 
-<p align="center"><img src="docs/assets/live.webp" width="960" alt="老编看球 v1.7.3 电视大屏正在直播界面"></p>
-<p align="center"><sub>老编看球 v1.7.3 电视大屏实机界面（深浅双色 + 4 套专属主题）</sub></p>
+<p align="center"><img src="docs/assets/live.webp" width="960" alt="老编看球 v1.7.7 电视大屏正在直播界面"></p>
+<p align="center"><sub>老编看球 v1.7.7 电视大屏实机界面（深浅双色 + 4 套专属主题）</sub></p>
 
 ## 核心亮点
 
@@ -25,9 +25,9 @@
 
 ## 安装与更新
 
-最新版 **`v1.7.3`** 采用**单一 APK 安装包**，最低兼容 **Android 4.3（API 18）**，沿用原包名（`cn.balltv.portal`）与原发行签名，旧版本可直接覆盖升级并保留收藏与设置。
+最新版 **`v1.7.7`** 采用**单一 APK 安装包**，最低兼容 **Android 4.3（API 18）**，沿用原包名（`cn.balltv.portal`）与原发行签名，旧版本可直接覆盖升级并保留收藏与设置。
 
-- **国内加速直下**：[下载 BallTV-1.7.3.apk（国内加速）](https://gh-proxy.org/https://github.com/laowangbian/balltv/releases/download/v1.7.3/BallTV-1.7.3.apk)
+- **国内加速直下**：[下载 BallTV-1.7.7.apk（国内加速）](https://gh-proxy.org/https://github.com/laowangbian/balltv/releases/download/v1.7.7/BallTV-1.7.7.apk)
 - **GitHub 官方下载**：[GitHub Releases 最新版](https://github.com/laowangbian/balltv/releases/latest)
 - **应用内一键升级**：已安装 `v1.6.3+` 可直接在 **应用设置 → 检查更新** 一键检测并通过直连/国内加速下载，自动核验签名后覆盖安装。
 - **国内五大网盘备用入口**：
